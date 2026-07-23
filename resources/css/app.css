@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+}
+
+/* Custom Animations & Effects */
+@layer utilities {
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 1s ease-out forwards;
+    }
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    .card-hover {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+    }
+    .card-hover:hover {
+        transform: translateY(-8px) scale(1.03) rotate(-1deg);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-polri {
+        box-shadow: 0 4px 16px 0 rgba(255, 193, 7, 0.25),
+            0 1.5px 4px 0 rgba(0, 0, 0, 0.1);
+        border: 2px solid #ffc107;
+        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .btn-polri:hover {
+        background: #ffc107;
+        color: #b71c1c;
+        box-shadow: 0 8px 32px 0 rgba(255, 193, 7, 0.35);
+    }
+}
